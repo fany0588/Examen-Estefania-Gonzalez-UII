@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block titulo %}Clientes | Sistema de Clientes{% endblock %}
+
+{% block contenido %}
+<div class="page-header">
+    <h2>Clientes Registrados</h2>
+    <a href="{% url 'app_cliente:crear_cliente' %}" class="btn btn-primary">+ Agregar Cliente</a>
+</div>
+
+<ul class="cliente-grid">
+    {% for cliente in clientes %}
+    <li class="cliente-card">
+        <a href="{% url 'app_cliente:detalle_cliente' cliente.id_cliente %}">
+            {% if cliente.foto %}
+                <img src="{{ cliente.foto.url }}" alt="Foto de {{ cliente.nombre }} {{ cliente.apellido }}" class="cliente-img">
+            {% else %}
+                <div class="cliente-placeholder">👤</div>
+            {% endif %}
+            <div class="cliente-info">
+                <h3>{{ cliente.nombre }} {{ cliente.apellido }}</h3>
+                <p class="cliente-email">Email: {{ cliente.email }}</p>
+            </div>
+        </a>
+    </li>
+    {% empty %}
+    <li class="no-clientes">No hay clientes registrados.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

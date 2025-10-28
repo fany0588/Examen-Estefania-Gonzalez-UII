@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block titulo %}{{ cliente.nombre }} | Sistema de Clientes{% endblock %}
+
+{% block contenido %}
+<article class="cliente-detail">
+    <div class="cliente-banner">
+        {% if cliente.foto %}
+            <img src="{{ cliente.foto.url }}" alt="Foto de {{ cliente.nombre }} {{ cliente.apellido }}" class="detail-photo">
+        {% else %}
+            <div class="detail-placeholder">👤</div>
+        {% endif %}
+        <div class="cliente-info">
+            <h1>{{ cliente.nombre }} {{ cliente.apellido }}</h1>
+            <h3>Email: {{ cliente.email }}</h3>
+            <h3>Teléfono: {{ cliente.telefono|default_if_none:"N/A" }}</h3>
+            <h3>Fecha de registro: {{ cliente.fecha_registro }}</h3>
+        </div>
+    </div>
+
+    <div class="detail-actions">
+        <a href="{% url 'app_cliente:editar_cliente' cliente.id_cliente %}" class="btn btn-secondary">✏️ Editar</a>
+        <a href="{% url 'app_cliente:borrar_cliente' cliente.id_cliente %}" class="btn btn-danger">🗑️ Borrar</a>
+    </div>
+
+    <section class="ventas-section">
+        <h2>Ventas</h2>
+        {% if cliente.ventas.all %}
+        <ul class="ventas-list">
+            {% for venta in cliente.ventas.all %}
+            <li>
+                <strong>Venta #{{ venta.id_ventas }}</strong>
+                <span>Fecha: {{ venta.fecha_venta }}</span>
+                <span>Total: ${{ venta.total_venta }}</span>
+                <span>Método de pago: {{ venta.metodo_pago }}</span>
+                <span>ID Empleado: {{ venta.id_empleado }}</span>
+                <span>ID Producto: {{ venta.id_producto }}</span>
+                <span>Cantidad: {{ venta.cantidad }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="empty-message">Este cliente no tiene ventas registradas.</p>
+        {% endif %}
+    </section>
+</article>
+{% endblock %}
